@@ -1,35 +1,53 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+:root {
+	/* DL Theme palette (theme ADR-007 and ADR-008) */
+	--dl-color-brand: #0b9d71; /* brand green: logo, icons, large accents */
+	--dl-color-primary: #097c59; /* accessible green for text and buttons (5.2:1 with white) */
+	--dl-color-primary-strong: #06603f;
+	--dl-color-bg-dark: #0c1f19;
+	--dl-color-bg-dark-alt: #10392c;
+	--dl-color-text-on-dark: #f2f7f4;
+	--dl-color-muted-on-dark: #c3d3cd;
+	--dl-color-bg-light: #f2f7f4;
+	--dl-color-text-on-light: #1f2d28;
+
+	--dl-font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+	--dl-font-title: 'BBH Bogle', sans-serif;
+	--dl-font-slogan: 'Pacifico', cursive;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
 }
 
 html {
-  font-size: 1rem;
+	font-size: 100%;
 }
 
-@include media-breakpoint-up(sm) {
-  html {
-    font-size: 1.2rem;
-  }
+body {
+	margin: 0;
+	font-family: var(--dl-font-body);
+	line-height: 1.5;
+	color: var(--dl-color-text-on-dark);
+	background-color: var(--dl-color-bg-dark);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
 }
 
-@include media-breakpoint-up(md) {
-  html {
-    font-size: 1.4rem;
-  }
+h1,
+h2,
+p,
+ul {
+	margin: 0;
 }
 
-@include media-breakpoint-up(lg) {
-  html {
-    font-size: 1.6rem;
-  }
+ul {
+	padding: 0;
+	list-style: none;
+}
+
+:focus-visible {
+	outline: 3px solid var(--dl-color-brand);
+	outline-offset: 2px;
 }

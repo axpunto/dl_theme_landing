@@ -1,0 +1,95 @@
+/*
+ * Single source of truth for the landing copy.
+ *
+ * Every claim here must be true for the DL Theme release that is on sale.
+ * Before each theme release, compare this file with the theme's README.md
+ * (Technology Stack and Features) and update both together.
+ *
+ * Values set to `null` are pending business decisions: the UI hides or
+ * disables what depends on them until they are filled in.
+ */
+
+export const site = {
+	name: 'DL Theme',
+	sloganStart: 'Fancy &',
+	sloganAccent: 'Simple',
+	author: 'DisrupTheme',
+	authorHandle: '@axpunto',
+	copyrightStartYear: 2023,
+};
+
+export const hero = {
+	stack: 'Ionic 8 + Angular 18 + Capacitor',
+	title: 'Ecommerce mobile app UI kit',
+	lead: 'Seven polished screens for a store app, ready to brand. UI only, with no backend: plug in your own logic or API.',
+};
+
+export const highlights = [
+	{
+		icon: '🧩',
+		title: 'UI only, bring your own API',
+		description: 'No backend and no business logic. Components render demo data, so you connect the services you already have.',
+	},
+	{
+		icon: '⚡',
+		title: 'Up and running in minutes',
+		description: 'npm install and npm start. No accounts, keys or servers needed to run the app.',
+	},
+	{
+		icon: '🎨',
+		title: 'Brand it from one place',
+		description: 'Colors live in one SCSS palette and the demo content in one data file.',
+	},
+];
+
+export const whatsInside = [
+	'7 screens: home, cart, checkout, stores, orders, services and profile',
+	'Home with marketing slider, banners, categories, product carousel, product detail and search',
+	'Reusable UI components with the dl- prefix',
+	'Global theming with SCSS variables',
+	'Lazy-loaded routes and a tab bar',
+	'Capacitor setup for iOS and Android builds',
+	'Full source code, one license per project',
+];
+
+export const purchase = {
+	// TODO(author): checkout URL once the payment platform is chosen (CLAUDE.md §1 of the theme).
+	url: null,
+	// TODO(author): price as it should be shown, for example "$49". Hidden while null.
+	price: null,
+	label: 'Get a license',
+	pendingLabel: 'Licenses coming soon',
+};
+
+export const legal = {
+	// In-site page that renders src/legal/dl-theme-license.txt (a copy of the theme's LICENSE).
+	// If you change this path, update the rewrite in vercel.json too.
+	licenseUrl: '/license',
+	licenseName: 'Single Project License',
+	licenseSummary: 'one license per app',
+	licensePageTitle: 'License',
+	licenseNote: 'A copy of this license ships in the LICENSE file of every DL Theme package.',
+	backLabel: 'Back to home',
+	// TODO(author): fill in when the pages or the support channel exist. Links stay hidden while null.
+	termsUrl: null,
+	refundUrl: null,
+	privacyUrl: null,
+	contactEmail: null,
+};
+
+export const demo = {
+	// Pin this to a stable demo URL after the theme's R1 release (v2.0.0).
+	// If you change the host, update frame-src in vercel.json too.
+	url: import.meta.env.VITE_DEMO_URL || 'https://ionic-dl-theme.vercel.app/tabs/tab1',
+	title: 'DL Theme live demo',
+	openLabel: 'Open the live demo in a new tab',
+};
+
+export const backgroundVideo = {
+	// Time-lapse of how DL Theme was designed and built, played muted behind the hero.
+	// Embedded in YouTube's privacy-enhanced mode: the host is allowed in frame-src (vercel.json).
+	youtubeId: '_mjDw234Zwo',
+	title: 'DL Theme design and development time-lapse',
+	pauseLabel: 'Pause background video',
+	playLabel: 'Play background video',
+};

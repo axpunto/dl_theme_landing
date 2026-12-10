@@ -1,76 +1,63 @@
-# DL Theme - landing page
+# DL Theme: landing page
 
-A React-based landing page for showcasing themes, built with Create React App.
+Marketing and sales page for **DL Theme**, the ecommerce mobile app UI kit (Ionic 8 + Angular 18 + Capacitor) by **DisrupTheme**.
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+- Production: <https://dl-theme-landing.vercel.app>
+- Product repository: `axpunto/IonicDLTheme` (private)
+- Live demo embedded in the page: <https://ionic-dl-theme.vercel.app/tabs/tab1>
 
-## Available Scripts
+## Stack
 
-In the project directory, you can run:
+React 18 + Vite, plain CSS (no CSS framework), self-hosted fonts (`@fontsource`), Vitest + Testing Library, ESLint 9+ (flat config). Node 22 (`.nvmrc`).
 
-### `npm start`
+## Scripts
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+| Command | What it does |
+|---|---|
+| `npm start` / `npm run dev` | Dev server at http://localhost:5173 |
+| `npm run build` | Production build into `dist/` |
+| `npm run preview` | Serves `dist/` locally |
+| `npm run lint` | ESLint |
+| `npm test` / `npm run test:ci` | Unit tests (watch / single run) |
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Content
 
-### `npm test`
+All copy lives in [`src/content.js`](src/content.js). **Every claim must be true for the DL Theme release on sale**: compare it with the theme's `README.md` (Technology Stack and Features) on each theme release. The tests fail if the page promises features the theme does not have (authentication, standalone components, "production-ready", "Angular 8", "starter") or links back to this repository.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Values set to `null` in `content.js` are pending business decisions and the UI hides them until they are set:
 
-### `npm run build`
+- `purchase.url` and `purchase.price`: checkout link and price. While `url` is `null`, the button reads "Licenses coming soon" and is disabled.
+- `legal.termsUrl`, `legal.refundUrl`, `legal.privacyUrl`, `legal.contactEmail`: footer links.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Pages
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The site is a small SPA with two pages and no routing library (`src/router.js`, `src/components/Link.jsx`):
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- `/`: home, with the build time-lapse playing behind the hero.
+- `/license`: the DL Theme license, rendered from `src/legal/dl-theme-license.txt`, a copy of the theme's `LICENSE`. Copy it again whenever the theme's license changes. The text cannot be selected, copied, dragged or opened in the context menu. This is a deterrent, not protection: the text is in the JS bundle and ships with every theme package anyway.
 
-### `npm run eject`
+Every page path needs a rewrite to `/index.html` in `vercel.json`.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Background video
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+The hero plays a muted, looped time-lapse of how DL Theme was designed and built (`backgroundVideo` in `content.js`), embedded from YouTube in privacy-enhanced mode (`youtube-nocookie.com`). It starts paused on screens 800 px wide or less (and pauses if the window shrinks to that size) and for visitors with `prefers-reduced-motion`, and a "Pause background video" button removes the player (WCAG 2.2.2).
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## No third-party resources
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+The page loads almost nothing from third-party domains (no Google Fonts, no CDNs): fonts are bundled from npm, and the only external origins are the embedded demo and the background video (`www.youtube-nocookie.com`). A test (`src/remote-resources.test.js`) fails if a new external host appears in `src/`, `public/` or `index.html`.
 
-## Learn More
+The demo URL can be overridden at build time with `VITE_DEMO_URL`. If the host changes, update `frame-src` in `vercel.json` and `ALLOWED_HOSTS` in the test.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Deploy (Vercel)
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+`vercel.json` sets the Vite preset, `npm ci`, `npm run build`, the `dist` output and the security headers: `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy` and a Content Security Policy that only allows the demo host and `www.youtube-nocookie.com` in `frame-src`. It also rewrites `/license` to the SPA. Hashed files under `/assets/` are cached for a year.
 
-### Code Splitting
+The embedded demo must allow this site to frame it: when the theme adds its own CSP, it needs `frame-ancestors 'self' https://dl-theme-landing.vercel.app` (plus the final domain).
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Branches and CI
 
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Feature branches `SPNNN_descriptionInCamelCase` → PR to `develop` → PR `develop` → `main`. GitHub Actions (`.github/workflows/ci.yml`) runs lint, tests and build on PRs to `develop` and `main`.
 
 ## License
 
-Licensed under the MIT License. See [LICENSE](LICENSE) for more information.
+The source code of this landing page is MIT (see [`LICENSE`](LICENSE)). **DL Theme itself is a commercial product** sold under its own Single Project License, which is not covered by the MIT license.
