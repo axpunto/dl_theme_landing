@@ -1,0 +1,76 @@
+/*
+ * The video sits behind the hero (.dl-top creates the stacking context) and is covered by
+ * the brand overlay: almost opaque behind the copy, lighter behind the demo, so the
+ * time-lapse shows through without hurting the contrast of the text.
+ */
+.dl-bg-video {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	overflow: hidden;
+	container-type: size;
+	pointer-events: none;
+	background-color: var(--dl-color-bg-dark);
+}
+
+/* 16:9 player scaled to cover the hero (like object-fit: cover) and cropped a bit,
+   so YouTube's title bar and edges stay out of view. */
+.dl-bg-video-player {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: max(100cqw, 177.78cqh);
+	height: max(100cqh, 56.25cqw);
+	border: 0;
+	filter: saturate(0.8);
+	transform: translate(-50%, -50%) scale(1.15);
+}
+
+.dl-bg-video::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background:
+		radial-gradient(circle at 85% 30%, rgb(8 128 79 / 42%), transparent 45%),
+  		linear-gradient(73deg, rgb(0 0 0 / 83%) 50%, rgb(73 73 73 / 17%) 50%)
+}
+
+.dl-bg-video-toggle {
+	position: absolute;
+	right: 24px;
+	bottom: 20px;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 14px;
+	font: inherit;
+	font-size: 13px;
+	color: var(--dl-color-text-on-dark);
+	background-color: rgb(12 31 25 / 0.7);
+	border: 1px solid rgb(255 255 255 / 0.25);
+	border-radius: 999px;
+	cursor: pointer;
+}
+
+.dl-bg-video-toggle:hover {
+	background-color: rgb(12 31 25 / 0.9);
+	border-color: var(--dl-color-brand);
+}
+
+.dl-bg-video-toggle svg {
+	font-size: 10px;
+}
+
+@media (max-width: 800px) {
+	/* Single column: the copy also sits over the video, so the overlay is even. */
+	.dl-bg-video::after {
+		background:
+			radial-gradient(circle at 50% 75%, rgb(11 157 113 / 0.25), transparent 55%),
+			rgb(12 31 25 / 0.86);
+	}
+
+	.dl-bg-video-toggle {
+		right: 50%;
+		transform: translateX(50%);
+	}
+}
