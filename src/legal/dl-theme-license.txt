@@ -1,0 +1,116 @@
+DL Theme: Single Project License
+Copyright (c) 2023-2026 DisrupTheme. All rights reserved.
+
+This license applies to DL Theme (the "Item"): the source code, styles,
+templates, configuration, documentation and image assets distributed in this
+package. By downloading, installing or using the Item you ("Licensee") agree to
+these terms. If you do not agree, do not use the Item.
+
+1. DEFINITIONS
+
+   "End Product" means one single application (a mobile app, a web app, or the
+   same app published for several platforms, such as iOS, Android and web,
+   under one name and for one purpose) that is built with the Item and that
+   adds substantial original work of its own, such as your own branding,
+   content, business logic or backend integration.
+
+   "Client" means the one person or organization for which you build the End
+   Product, if you do not build it for yourself.
+
+2. LICENSE GRANT
+
+   Subject to these terms and to payment of the license fee, DisrupTheme grants
+   you a worldwide, non-exclusive, non-transferable, perpetual license to use,
+   copy and modify the Item to create ONE (1) End Product, for yourself or for
+   one Client. You may:
+
+   a) charge your Client for the End Product and transfer the End Product to
+      that Client;
+   b) publish, sell or distribute the End Product in compiled or built form,
+      including through app stores and the web, and charge its end users;
+   c) keep private copies of the Item for development, testing and backup of
+      that End Product.
+
+   Each additional End Product requires an additional license.
+
+3. RESTRICTIONS
+
+   You may NOT:
+
+   a) redistribute, resell, sublicense, rent, share or give away the Item, in
+      whole or in part, whether modified or not, as source code, as a theme,
+      template, UI kit, starter, boilerplate or component library, or as part
+      of any product that competes with the Item;
+   b) make the Item's source code publicly available, for example in a public
+      repository; a private repository shared with your team or your Client
+      for the licensed End Product is allowed;
+   c) use the Item to create more than one End Product under a single license;
+   d) claim authorship of the Item, or remove this LICENSE file or any
+      copyright notice included in the Item;
+   e) use the names "DisrupTheme" or "DL Theme", or their logos, to brand or
+      promote your End Product without prior written permission.
+
+   If you transfer the End Product to a Client, the Client receives the same
+   rights and restrictions for that End Product only, and may not extract the
+   Item to build other products.
+
+4. DEMO IMAGES AND DATA
+
+   The images, names, prices, addresses and other sample data included with
+   the Item (including the files in src/assets/img/ and the contents of
+   src/app/utilities/constants.ts) are PLACEHOLDERS for development and
+   demonstration only. They are NOT licensed for use in a published End
+   Product: you must replace them with your own content before releasing your
+   End Product to the public.
+
+   Most demo images were generated with artificial intelligence tools. They are
+   not exclusive, may not be protected by copyright, and are provided without
+   any warranty of non-infringement. Sample names, emails, phone numbers and
+   addresses are fictitious.
+
+5. THIRD-PARTY SOFTWARE
+
+   The Item depends on third-party open-source software (such as Angular,
+   Ionic, Capacitor, Swiper and Ionicons) that is licensed under its own terms,
+   not under this license. See CREDITS.md and the license files of each package
+   in node_modules. Brand names shown as text in the demo (for example, payment
+   method names) are trademarks of their respective owners and are used for
+   identification only.
+
+6. UPDATES AND SUPPORT
+
+   Updates and support, if any, are provided as described on the DL Theme
+   sales page at the time of purchase. This license does not oblige
+   DisrupTheme to provide updates or support.
+
+7. TERMINATION
+
+   This license ends automatically if you breach any of its terms. After
+   termination you must stop using the Item and delete all copies of it. End
+   Products lawfully distributed before the termination are not affected,
+   provided the breach did not concern them.
+
+8. DISCLAIMER OF WARRANTY
+
+   THE ITEM IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. THE ITEM IS A USER
+   INTERFACE KIT WITHOUT BUSINESS LOGIC: YOU ARE SOLELY RESPONSIBLE FOR THE
+   BEHAVIOR, SECURITY, DATA PROTECTION AND LEGAL COMPLIANCE OF YOUR END PRODUCT.
+
+9. LIMITATION OF LIABILITY
+
+   TO THE MAXIMUM EXTENT PERMITTED BY LAW, IN NO EVENT SHALL DISRUPTHEME BE
+   LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+   CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+   ITEM OR THE USE OF OR OTHER DEALINGS IN THE ITEM. DISRUPTHEME'S TOTAL
+   LIABILITY SHALL NOT EXCEED THE AMOUNT YOU PAID FOR THE LICENSE.
+
+10. GOVERNING LAW
+
+   This license is governed by the laws of the United States of America and
+   of the State of [STATE], without regard to their conflict-of-law rules.
+
+11. CONTACT
+
+   For additional licenses, permissions or questions: support@disruptheme.com.

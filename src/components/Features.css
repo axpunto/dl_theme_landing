@@ -1,0 +1,67 @@
+.dl-eyebrow {
+	font-size: 15px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--dl-color-brand);
+}
+
+.dl-hero-title {
+	margin-top: 8px;
+	font-size: clamp(28px, 4vw, 40px);
+	font-weight: 800;
+	line-height: 1.15;
+	color: var(--dl-color-text-on-dark);
+}
+
+.dl-hero-lead {
+	max-width: 36em;
+	margin-top: 12px;
+	font-size: 18px;
+	color: var(--dl-color-muted-on-dark);
+}
+
+.dl-built-with {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 20px 0 28px;
+	color: var(--dl-color-muted-on-dark);
+}
+
+.dl-highlights li {
+	margin-bottom: 20px;
+}
+
+.dl-highlights h2,
+.dl-inside-title {
+	font-size: 20px;
+	font-weight: 700;
+	color: var(--dl-color-text-on-dark);
+}
+
+.dl-highlights p {
+	margin-left: 32px;
+	font-size: 16px;
+	color: var(--dl-color-muted-on-dark);
+}
+
+.dl-inside-title {
+	margin-top: 8px;
+}
+
+.dl-inside-list li {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin: 8px 0;
+	font-size: 17px;
+	color: var(--dl-color-muted-on-dark);
+}
+
+.dl-check-icon {
+	flex-shrink: 0;
+	margin-top: 2px;
+	font-size: 22px;
+	color: var(--dl-color-brand);
+}
