@@ -41,12 +41,59 @@ describe('landing page', () => {
 		}
 	});
 
-	it('embeds the live demo with an accessible title and a direct link', () => {
+	it('embeds the live demo on larger screens, without the open-in-a-new-tab link', () => {
 		render(<App />);
 		const frame = screen.getByTitle(demo.title);
 		expect(frame.tagName).toBe('IFRAME');
 		expect(frame).toHaveAttribute('src', demo.url);
-		expect(screen.getByRole('link', { name: demo.openLabel })).toHaveAttribute('href', demo.url);
+		expect(screen.queryByRole('link', { name: demo.openLabel })).not.toBeInTheDocument();
+		expect(screen.queryByRole('list', { name: demo.screensLabel })).not.toBeInTheDocument();
+	});
+
+	describe('demo on phone-sized screens', () => {
+		let listeners;
+		let mobile;
+
+		beforeEach(() => {
+			listeners = [];
+			window.matchMedia = vi.fn((query) => ({
+				get matches() {
+					return query === '(max-width: 800px)' && mobile;
+				},
+				addEventListener: (_, listener) => listeners.push(listener),
+				removeEventListener: () => {},
+			}));
+		});
+
+		afterEach(() => {
+			delete window.matchMedia;
+		});
+
+		it('shows the screen captures and a link that opens the demo in a new tab, instead of the iframe', () => {
+			mobile = true;
+			render(<App />);
+			expect(screen.queryByTitle(demo.title)).not.toBeInTheDocument();
+			const list = screen.getByRole('list', { name: demo.screensLabel });
+			const images = within(list).getAllByRole('img');
+			expect(images).toHaveLength(demo.screens.length);
+			images.forEach((image, i) => {
+				expect(image).toHaveAttribute('src', demo.screens[i].src);
+				expect(image).toHaveAccessibleName(demo.screens[i].alt);
+			});
+			const link = screen.getByRole('link', { name: demo.openLabel });
+			expect(link).toHaveAttribute('href', demo.url);
+			expect(link).toHaveAttribute('target', '_blank');
+			expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'));
+		});
+
+		it('switches to the embedded demo when the window grows past phone size', () => {
+			mobile = true;
+			render(<App />);
+			mobile = false;
+			act(() => listeners.forEach((listener) => listener({ matches: false })));
+			expect(screen.getByTitle(demo.title)).toBeInTheDocument();
+			expect(screen.queryByRole('link', { name: demo.openLabel })).not.toBeInTheDocument();
+		});
 	});
 
 	it('links the product license in the footer and signs as DisrupTheme', () => {

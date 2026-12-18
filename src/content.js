@@ -83,6 +83,19 @@ export const demo = {
 	url: import.meta.env.VITE_DEMO_URL || 'https://ionic-dl-theme.vercel.app/tabs/tab1',
 	title: 'DL Theme live demo',
 	openLabel: 'Open the live demo in a new tab',
+	// Phones get these captures instead of the embedded demo (it is cramped inside a small frame),
+	// plus the link above. Captured on an iPhone 15 simulator; files in public/screens.
+	screensLabel: 'Screens of the DL Theme app',
+	screensHint: 'Swipe to see more screens',
+	screens: [
+		{ src: '/screens/home.webp', caption: 'Home', alt: 'Home screen with the welcome title, search, a promo slider and the bottom tab bar' },
+		{ src: '/screens/product.webp', caption: 'Product detail', alt: 'Product detail sheet with price, rating, photo gallery, shipping info and a quantity counter next to Buy it now' },
+		{ src: '/screens/cart.webp', caption: 'Cart', alt: 'Cart with two products, quantity counters, the total and a Checkout button' },
+		{ src: '/screens/checkout.webp', caption: 'Checkout', alt: 'Checkout with the delivery address, shipping, the order as a list and a Submit order button' },
+		{ src: '/screens/orders.webp', caption: 'Orders', alt: 'Purchases screen with a search field, promo cards and the order history' },
+		{ src: '/screens/services.webp', caption: 'Services', alt: 'Services screen with a green promo card listing member benefits' },
+		{ src: '/screens/dark.webp', caption: 'Dark mode', alt: 'Home screen in dark mode' },
+	],
 };
 
 export const backgroundVideo = {
