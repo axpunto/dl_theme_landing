@@ -7,15 +7,22 @@
 }
 
 /*
- * iPhone 15-style frame for the embedded demo (larger screens only): 393 x 852 pt display,
- * Dynamic Island, rounded titanium edge and side buttons. Sized by the viewport height so the
- * whole phone fits on screen.
+ * iPhone 15-style frame for the embedded demo (larger screens only): a 393 x 852 CSS px display,
+ * like the real phone, Dynamic Island, rounded titanium edge and side buttons. The demo keeps that
+ * size; MobileFrame.jsx scales the whole phone (80-100 %) to fit the window height.
  */
+.dl-phone-fit {
+	flex: none;
+}
+
 .dl-phone {
 	--dl-phone-bezel: 12px;
 	position: relative;
-	width: min(380px, calc((84vh - 2 * var(--dl-phone-bezel)) * 393 / 852 + 2 * var(--dl-phone-bezel)));
+	box-sizing: border-box;
+	width: calc(393px + 2 * var(--dl-phone-bezel));
 	padding: var(--dl-phone-bezel);
+	transform: scale(var(--dl-phone-scale, 1));
+	transform-origin: top left;
 	background: #0b0b0c;
 	border-radius: 58px;
 	box-shadow:
@@ -29,7 +36,8 @@
 	position: relative;
 	display: flex;
 	flex-direction: column;
-	aspect-ratio: 393 / 852;
+	width: 393px;
+	height: 852px;
 	overflow: hidden;
 	background-color: #fff;
 	border-radius: 46px;

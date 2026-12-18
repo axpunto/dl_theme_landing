@@ -1,5 +1,6 @@
 import './MobileFrame.css';
 import { demo } from '../content';
+import { useEffect, useState } from 'react';
 import { useMediaQuery } from '../useMediaQuery';
 
 /** iPhone status bar drawn above the demo: clock, Dynamic Island, signal, Wi-Fi and battery. */
@@ -26,6 +27,28 @@ const StatusBar = () => (
 	</div>
 );
 
+/*
+ * The demo always lays out at the size of a real iPhone 15 (393 x 852 CSS px), so its texts never
+ * get squeezed. The whole phone is then scaled to fit the window height, between 80 % and 100 %.
+ */
+const PHONE_WIDTH = 393 + 2 * 12;
+const PHONE_HEIGHT = 852 + 2 * 12;
+const MIN_SCALE = 0.8;
+const phoneScale = () => {
+	const fit = (window.innerHeight * 0.92) / PHONE_HEIGHT;
+	return Math.min(1, Math.max(MIN_SCALE, fit));
+};
+
+const usePhoneScale = () => {
+	const [scale, setScale] = useState(phoneScale);
+	useEffect(() => {
+		const update = () => setScale(phoneScale());
+		window.addEventListener('resize', update);
+		return () => window.removeEventListener('resize', update);
+	}, []);
+	return scale;
+};
+
 // Same breakpoint as the single-column layout in App.css.
 const MOBILE_QUERY = '(max-width: 800px)';
 
@@ -36,25 +59,31 @@ const MOBILE_QUERY = '(max-width: 800px)';
  */
 const MobileFrame = () => {
 	const mobile = useMediaQuery(MOBILE_QUERY);
+	const scale = usePhoneScale();
 
 	if (!mobile) {
 		return (
 			<div className="dl-demo">
-				<div className="dl-phone">
-					<span className="dl-phone-button dl-phone-button-action" aria-hidden="true" />
-					<span className="dl-phone-button dl-phone-button-volume-up" aria-hidden="true" />
-					<span className="dl-phone-button dl-phone-button-volume-down" aria-hidden="true" />
-					<span className="dl-phone-button dl-phone-button-power" aria-hidden="true" />
-					<div className="dl-phone-display">
-						<StatusBar />
-						<iframe
-							title={demo.title}
-							src={demo.url}
-							className="dl-phone-screen"
-							loading="lazy"
-							referrerPolicy="strict-origin-when-cross-origin"
-						/>
-						<span className="dl-phone-home-indicator" aria-hidden="true" />
+				<div
+					className="dl-phone-fit"
+					style={{ '--dl-phone-scale': scale, width: PHONE_WIDTH * scale, height: PHONE_HEIGHT * scale }}
+				>
+					<div className="dl-phone">
+						<span className="dl-phone-button dl-phone-button-action" aria-hidden="true" />
+						<span className="dl-phone-button dl-phone-button-volume-up" aria-hidden="true" />
+						<span className="dl-phone-button dl-phone-button-volume-down" aria-hidden="true" />
+						<span className="dl-phone-button dl-phone-button-power" aria-hidden="true" />
+						<div className="dl-phone-display">
+							<StatusBar />
+							<iframe
+								title={demo.title}
+								src={demo.url}
+								className="dl-phone-screen"
+								loading="lazy"
+								referrerPolicy="strict-origin-when-cross-origin"
+							/>
+							<span className="dl-phone-home-indicator" aria-hidden="true" />
+						</div>
 					</div>
 				</div>
 			</div>
