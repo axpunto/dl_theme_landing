@@ -1,8 +1,10 @@
 import './Features.css';
 import { SiAngular, SiIonic } from 'react-icons/si';
-import { TfiCheckBox } from 'react-icons/tfi';
-import { FaPlus } from 'react-icons/fa';
+import { FiCheck, FiCode, FiSliders, FiZap } from 'react-icons/fi';
 import { hero, highlights, whatsInside } from '../content';
+
+// Line icons for the highlights, keyed by `icon` in content.js.
+const HIGHLIGHT_ICONS = { api: FiCode, speed: FiZap, brand: FiSliders };
 
 const Features = () => (
 	<>
@@ -12,25 +14,32 @@ const Features = () => (
 
 		<div className="dl-built-with">
 			<span>Built with</span>
-			<SiIonic size={25} color="rgb(70 82 255)" aria-label="Ionic" role="img" />
-			<FaPlus size={12} aria-hidden="true" />
-			<SiAngular size={25} color="rgb(255 90 90)" aria-label="Angular" role="img" />
+			<SiIonic size={20} aria-label="Ionic" role="img" />
+			<SiAngular size={20} aria-label="Angular" role="img" />
 		</div>
 
 		<ul className="dl-highlights">
-			{highlights.map((item) => (
-				<li key={item.title}>
-					<h2><span aria-hidden="true">{item.icon}</span> {item.title}</h2>
-					<p>{item.description}</p>
-				</li>
-			))}
+			{highlights.map((item) => {
+				const Icon = HIGHLIGHT_ICONS[item.icon] ?? FiCheck;
+				return (
+					<li key={item.title}>
+						<span className="dl-highlight-icon" aria-hidden="true">
+							<Icon />
+						</span>
+						<div>
+							<h2>{item.title}</h2>
+							<p>{item.description}</p>
+						</div>
+					</li>
+				);
+			})}
 		</ul>
 
-		<h2 className="dl-inside-title"><span aria-hidden="true">📦</span> What&rsquo;s inside</h2>
+		<h2 className="dl-inside-title">What&rsquo;s inside</h2>
 		<ul className="dl-inside-list">
 			{whatsInside.map((item) => (
 				<li key={item}>
-					<TfiCheckBox className="dl-check-icon" aria-hidden="true" />
+					<FiCheck className="dl-check-icon" aria-hidden="true" />
 					{item}
 				</li>
 			))}

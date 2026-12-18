@@ -6,53 +6,142 @@
 	width: 100%;
 }
 
+/*
+ * iPhone 15-style frame for the embedded demo (larger screens only): a 393 x 852 CSS px display,
+ * like the real phone, Dynamic Island, rounded titanium edge and side buttons. The demo keeps that
+ * size; MobileFrame.jsx scales the whole phone (80-100 %) to fit the window height.
+ */
+.dl-phone-fit {
+	flex: none;
+}
+
 .dl-phone {
+	--dl-phone-bezel: 12px;
 	position: relative;
-	width: min(345px, 100%);
-	aspect-ratio: 345 / 660;
-	max-height: 80vh;
-	padding: 12px;
-	background-color: #000;
-	border-radius: 30px;
-	box-shadow: 0 10px 20px rgb(0 0 0 / 0.5);
+	box-sizing: border-box;
+	width: calc(393px + 2 * var(--dl-phone-bezel));
+	padding: var(--dl-phone-bezel);
+	transform: scale(var(--dl-phone-scale, 1));
+	transform-origin: top left;
+	background: #0b0b0c;
+	border-radius: 58px;
+	box-shadow:
+		0 0 0 2px #4a4a4f,
+		0 0 0 4px #1d1d20,
+		inset 0 0 0 1px #2c2c30,
+		0 30px 60px rgb(0 0 0 / 0.55);
 }
 
-/* Notch */
-.dl-phone::before {
-	content: '';
+.dl-phone-display {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	width: 393px;
+	height: 852px;
+	overflow: hidden;
+	background-color: #fff;
+	border-radius: 46px;
+}
+
+.dl-phone-status {
+	position: relative;
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: space-between;
+	height: 50px;
+	padding: 0 26px 0 34px;
+	color: #000;
+	background-color: #fff;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+.dl-phone-status-dark {
+	color: #fff;
+	background-color: #1c1c1e;
+}
+
+.dl-phone-time {
+	font-size: 15px;
+	font-weight: 600;
+	letter-spacing: -0.2px;
+}
+
+.dl-phone-island {
 	position: absolute;
-	top: 0;
+	top: 11px;
 	left: 50%;
-	z-index: 1;
-	width: 120px;
-	height: 20px;
+	width: 32%;
+	aspect-ratio: 126 / 37;
 	background-color: #000;
-	border-radius: 0 0 15px 15px;
+	border-radius: 999px;
 	transform: translateX(-50%);
 }
 
-/* Home indicator */
-.dl-phone::after {
-	content: '';
-	position: absolute;
-	bottom: 20px;
-	left: 50%;
-	z-index: 1;
-	width: 50px;
-	height: 4px;
-	background-color: rgb(139 139 139 / 0.78);
-	border-radius: 2px;
-	transform: translateX(-50%);
-	pointer-events: none;
+.dl-phone-status-icons {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+}
+
+.dl-phone-status-icons svg {
+	fill: currentColor;
 }
 
 .dl-phone-screen {
 	display: block;
+	flex: 1 1 auto;
 	width: 100%;
-	height: 100%;
 	border: 0;
-	border-radius: 20px;
 	background-color: #fff;
+}
+
+.dl-phone-home-indicator {
+	position: absolute;
+	bottom: 8px;
+	left: 50%;
+	width: 36%;
+	height: 5px;
+	background-color: rgb(0 0 0 / 0.85);
+	border-radius: 999px;
+	transform: translateX(-50%);
+	pointer-events: none;
+}
+
+/* Side buttons: action and volume on the left, side button on the right */
+.dl-phone-button {
+	position: absolute;
+	width: 4px;
+	background: linear-gradient(90deg, #2a2a2e, #55555b);
+	border-radius: 2px;
+}
+
+.dl-phone-button-action,
+.dl-phone-button-volume-up,
+.dl-phone-button-volume-down {
+	left: -6px;
+}
+
+.dl-phone-button-action {
+	top: 17%;
+	height: 4%;
+}
+
+.dl-phone-button-volume-up {
+	top: 25%;
+	height: 8%;
+}
+
+.dl-phone-button-volume-down {
+	top: 35%;
+	height: 8%;
+}
+
+.dl-phone-button-power {
+	right: -6px;
+	top: 28%;
+	height: 12%;
+	background: linear-gradient(270deg, #2a2a2e, #55555b);
 }
 
 /* Phones: swipeable row of screen captures instead of the embedded demo */

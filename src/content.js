@@ -14,7 +14,6 @@ export const site = {
 	sloganStart: 'Fancy &',
 	sloganAccent: 'Simple',
 	author: 'DisrupTheme',
-	authorHandle: '@axpunto',
 	copyrightStartYear: 2023,
 };
 
@@ -26,29 +25,29 @@ export const hero = {
 
 export const highlights = [
 	{
-		icon: '🧩',
+		icon: 'api',
 		title: 'UI only, bring your own API',
 		description: 'No backend and no business logic. Components render demo data, so you connect the services you already have.',
 	},
 	{
-		icon: '⚡',
+		icon: 'speed',
 		title: 'Up and running in minutes',
 		description: 'npm install and npm start. No accounts, keys or servers needed to run the app.',
 	},
 	{
-		icon: '🎨',
+		icon: 'brand',
 		title: 'Brand it from one place',
-		description: 'Colors live in one SCSS palette and the demo content in one data file.',
+		description: 'Brand name, texts, currency and features in one provideDlTheme() call, colors in --dl-* design tokens and the demo content in one data file.',
 	},
 ];
 
 export const whatsInside = [
 	'7 screens: home, cart, checkout, stores, orders, services and profile',
 	'Home with marketing slider, banners, categories, product carousel, product detail and search',
-	'Reusable UI components with the dl- prefix',
-	'Global theming with SCSS variables',
-	'Lazy-loaded routes and a tab bar',
-	'Capacitor setup for iOS and Android builds',
+	'Cart and checkout with quantity counters, calculated totals (demo data)',
+	'Light and dark mode',
+	'Installable web app (PWA) with a service worker',
+	'Capacitor 8 configured: add the iOS and Android projects with its CLI',
 	'Full source code, one license per project',
 ];
 
@@ -96,13 +95,4 @@ export const demo = {
 		{ src: '/screens/services.webp', caption: 'Services', alt: 'Services screen with a green promo card listing member benefits' },
 		{ src: '/screens/dark.webp', caption: 'Dark mode', alt: 'Home screen in dark mode' },
 	],
-};
-
-export const backgroundVideo = {
-	// Time-lapse of how DL Theme was designed and built, played muted behind the hero.
-	// Embedded in YouTube's privacy-enhanced mode: the host is allowed in frame-src (vercel.json).
-	youtubeId: '_mjDw234Zwo',
-	title: 'DL Theme design and development time-lapse',
-	pauseLabel: 'Pause background video',
-	playLabel: 'Play background video',
 };

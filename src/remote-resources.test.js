@@ -5,7 +5,6 @@ import { join, resolve } from 'node:path';
 // like the theme's `check:urls`. Only these hosts may appear in the source.
 const ALLOWED_HOSTS = new Set([
 	'ionic-dl-theme.vercel.app', // embedded live demo
-	'www.youtube-nocookie.com', // background video, YouTube privacy-enhanced mode
 	'dl-theme-landing.vercel.app', // canonical and Open Graph URL of this site
 	'www.w3.org', // SVG namespace
 ]);
@@ -29,12 +28,12 @@ describe('remote resources', () => {
 
 	const config = JSON.parse(readFileSync(join(root, 'vercel.json'), 'utf8'));
 
-	it('vercel.json allows only the demo and the background video in frame-src', () => {
+	it('vercel.json allows only the demo in frame-src', () => {
 		const csp = config.headers
 			.flatMap((rule) => rule.headers)
 			.find((header) => header.key === 'Content-Security-Policy').value;
 		const frameSrc = csp.match(/frame-src ([^;]+)/)[1].split(' ');
-		expect(frameSrc.sort()).toEqual(['https://ionic-dl-theme.vercel.app', 'https://www.youtube-nocookie.com']);
+		expect(frameSrc).toEqual(['https://ionic-dl-theme.vercel.app']);
 	});
 
 	it('vercel.json serves the license page from the SPA', () => {
