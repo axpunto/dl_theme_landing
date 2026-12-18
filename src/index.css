@@ -3,10 +3,13 @@
 	--dl-color-brand: #0b9d71; /* brand green: logo, icons, large accents */
 	--dl-color-primary: #097c59; /* accessible green for text and buttons (5.2:1 with white) */
 	--dl-color-primary-strong: #06603f;
-	--dl-color-bg-dark: #0c1f19;
-	--dl-color-bg-dark-alt: #10392c;
-	--dl-color-text-on-dark: #f2f7f4;
-	--dl-color-muted-on-dark: #c3d3cd;
+	--dl-color-bg-dark: #0c1110; /* near-black with a hint of the brand green */
+	--dl-color-surface-dark: #131a18; /* cards */
+	--dl-color-line-dark: #24302c; /* hairlines and card borders */
+	--dl-color-text-on-dark: #f3f6f4; /* 17.6:1 on the background */
+	--dl-color-muted-on-dark: #b4c1bc; /* 10.4:1 */
+	--dl-color-subtle-on-dark: #8a9893; /* 6.4:1, labels only */
+	--dl-color-accent-on-dark: #3fc79a; /* brand green lifted for text on dark, 9.4:1 */
 	--dl-color-bg-light: #f2f7f4;
 	--dl-color-text-on-light: #1f2d28;
 

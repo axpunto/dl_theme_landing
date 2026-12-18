@@ -18,7 +18,7 @@ describe('landing page', () => {
 	it('does not promise features the theme does not have', () => {
 		const { container } = render(<App />);
 		const text = container.textContent;
-		// Not in the theme today (see docs/internal/plan-de-trabajo.md, Anexo A, punto 1).
+		// Promises the theme does not keep today: the copy must not make them.
 		// "Standalone" is allowed since the theme's 4.0.0, which dropped NgModules.
 		expect(text).not.toMatch(/authentication/i);
 		expect(text).not.toMatch(/production[- ]ready/i);
@@ -30,8 +30,6 @@ describe('landing page', () => {
 		render(<App />);
 		expect(screen.getByText(/Light and dark mode/)).toBeInTheDocument();
 		expect(screen.getByText(/Installable web app \(PWA\)/)).toBeInTheDocument();
-		expect(screen.getByText(/WCAG AA/)).toBeInTheDocument();
-		expect(screen.getByText(/Standalone Angular components/)).toBeInTheDocument();
 	});
 
 	it('never offers a free "Download"', () => {

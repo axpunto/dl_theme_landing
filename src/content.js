@@ -14,7 +14,6 @@ export const site = {
 	sloganStart: 'Fancy &',
 	sloganAccent: 'Simple',
 	author: 'DisrupTheme',
-	authorHandle: '@axpunto',
 	copyrightStartYear: 2023,
 };
 
@@ -26,17 +25,17 @@ export const hero = {
 
 export const highlights = [
 	{
-		icon: '🧩',
+		icon: 'api',
 		title: 'UI only, bring your own API',
 		description: 'No backend and no business logic. Components render demo data, so you connect the services you already have.',
 	},
 	{
-		icon: '⚡',
+		icon: 'speed',
 		title: 'Up and running in minutes',
 		description: 'npm install and npm start. No accounts, keys or servers needed to run the app.',
 	},
 	{
-		icon: '🎨',
+		icon: 'brand',
 		title: 'Brand it from one place',
 		description: 'Brand name, texts, currency and features in one provideDlTheme() call, colors in --dl-* design tokens and the demo content in one data file.',
 	},
@@ -45,12 +44,9 @@ export const highlights = [
 export const whatsInside = [
 	'7 screens: home, cart, checkout, stores, orders, services and profile',
 	'Home with marketing slider, banners, categories, product carousel, product detail and search',
-	'Cart and checkout with quantity counters, the order as a clear list and calculated totals (demo data)',
-	'Light and dark mode, with a toggle in the header',
-	'WCAG AA color contrast in both modes',
+	'Cart and checkout with quantity counters, calculated totals (demo data)',
+	'Light and dark mode',
 	'Installable web app (PWA) with a service worker',
-	'Standalone Angular components with signals, all with the dl- prefix',
-	'Lazy-loaded routes and a tab bar',
 	'Capacitor 8 configured: add the iOS and Android projects with its CLI',
 	'Full source code, one license per project',
 ];
