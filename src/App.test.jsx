@@ -10,9 +10,9 @@ describe('landing page', () => {
 		expect(headings[0]).toHaveTextContent(hero.title);
 	});
 
-	it('states the real stack: Ionic 8 and Angular 18', () => {
+	it('states the real stack: Ionic 9 and Angular 22', () => {
 		render(<App />);
-		expect(screen.getByText(/Ionic 8 \+ Angular 18/)).toBeInTheDocument();
+		expect(screen.getByText(/Ionic 9 \+ Angular 22/)).toBeInTheDocument();
 	});
 
 	it('does not promise features the theme does not have', () => {

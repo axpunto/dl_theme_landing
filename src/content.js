@@ -19,7 +19,7 @@ export const site = {
 };
 
 export const hero = {
-	stack: 'Ionic 8 + Angular 18 + Capacitor',
+	stack: 'Ionic 9 + Angular 22 + Capacitor',
 	title: 'Ecommerce mobile app UI kit',
 	lead: 'Seven polished screens for a store app, ready to brand. UI only, with no backend: plug in your own logic or API.',
 };
