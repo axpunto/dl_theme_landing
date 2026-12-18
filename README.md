@@ -1,6 +1,6 @@
 # DL Theme: landing page
 
-Marketing and sales page for **DL Theme**, the ecommerce mobile app UI kit (Ionic 8 + Angular 18 + Capacitor) by **DisrupTheme**.
+Marketing and sales page for **DL Theme**, the ecommerce mobile app UI kit (Ionic 9 + Angular 22 + Capacitor) by **DisrupTheme**.
 
 - Production: <https://dl-theme-landing.vercel.app>
 - Product repository: `axpunto/IonicDLTheme` (private)

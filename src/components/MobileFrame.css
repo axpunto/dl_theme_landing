@@ -55,14 +55,63 @@
 	background-color: #fff;
 }
 
-.dl-demo-link {
+/* Phones: swipeable row of screen captures instead of the embedded demo */
+.dl-screens {
+	display: flex;
+	gap: 16px;
+	width: 100%;
+	margin: 0;
+	padding: 8px 4px 16px;
+	overflow-x: auto;
+	list-style: none;
+	scroll-snap-type: x mandatory;
+	scroll-padding-inline: 4px;
+	-webkit-overflow-scrolling: touch;
+}
+
+.dl-screen {
+	flex: 0 0 auto;
+	width: min(62vw, 240px);
+	scroll-snap-align: start;
+}
+
+.dl-screen figure {
+	margin: 0;
+}
+
+.dl-screen img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border: 6px solid #000;
+	border-radius: 28px;
+	background-color: #fff;
+	box-shadow: 0 10px 20px rgb(0 0 0 / 0.4);
+}
+
+.dl-screen figcaption {
+	margin-top: 10px;
 	font-weight: 600;
+	text-align: center;
 	color: var(--dl-color-text-on-dark);
 }
 
-@media (max-width: 800px) {
-	/* Shorter frame on phones, so the page scroll is not trapped inside the demo */
-	.dl-phone {
-		max-height: 70vh;
-	}
+.dl-screens-hint {
+	margin: 0;
+	font-size: 14px;
+	color: var(--dl-color-muted-on-dark);
+}
+
+.dl-demo-link {
+	display: inline-block;
+	padding: 12px 24px;
+	font-weight: 600;
+	color: #fff;
+	text-decoration: none;
+	background-color: var(--dl-color-primary);
+	border-radius: 999px;
+}
+
+.dl-demo-link:hover {
+	background-color: var(--dl-color-primary-strong);
 }
