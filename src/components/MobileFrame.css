@@ -53,6 +53,12 @@
 	padding: 0 26px 0 34px;
 	color: #000;
 	background-color: #fff;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+.dl-phone-status-dark {
+	color: #fff;
+	background-color: #1c1c1e;
 }
 
 .dl-phone-time {

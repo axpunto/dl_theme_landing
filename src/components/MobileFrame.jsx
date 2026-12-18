@@ -4,8 +4,12 @@ import { useEffect, useState } from 'react';
 import { useMediaQuery } from '../useMediaQuery';
 
 /** iPhone status bar drawn above the demo: clock, Dynamic Island, signal, Wi-Fi and battery. */
-const StatusBar = () => (
-	<div className="dl-phone-status" aria-hidden="true">
+const StatusBar = ({ scheme }) => (
+	<div
+		className={`dl-phone-status${scheme.dark ? ' dl-phone-status-dark' : ''}`}
+		style={scheme.toolbarColor ? { backgroundColor: scheme.toolbarColor } : undefined}
+		aria-hidden="true"
+	>
 		<span className="dl-phone-time">9:41</span>
 		<span className="dl-phone-island" />
 		<span className="dl-phone-status-icons">
@@ -39,6 +43,31 @@ const phoneScale = () => {
 	return Math.min(1, Math.max(MIN_SCALE, fit));
 };
 
+const DEMO_ORIGIN = new URL(demo.url).origin;
+const COLOR_VALUE = /^#[0-9a-f]{3,8}$|^rgba?\([\d\s.,%]+\)$/i;
+
+/**
+ * The demo app posts `{ type: 'dl-color-scheme', dark, toolbarColor }` to this page whenever its
+ * light/dark mode changes (DL Theme's DlColorSchemeService), so the drawn status bar can match it.
+ * Only messages from the demo's origin with a plain color value are used.
+ */
+const useDemoColorScheme = () => {
+	const [scheme, setScheme] = useState({ dark: false, toolbarColor: null });
+	useEffect(() => {
+		const onMessage = (event) => {
+			const data = event.data;
+			if (event.origin !== DEMO_ORIGIN || data?.type !== 'dl-color-scheme') return;
+			const toolbarColor = typeof data.toolbarColor === 'string' && COLOR_VALUE.test(data.toolbarColor.trim())
+				? data.toolbarColor.trim()
+				: null;
+			setScheme({ dark: data.dark === true, toolbarColor });
+		};
+		window.addEventListener('message', onMessage);
+		return () => window.removeEventListener('message', onMessage);
+	}, []);
+	return scheme;
+};
+
 const usePhoneScale = () => {
 	const [scale, setScale] = useState(phoneScale);
 	useEffect(() => {
@@ -60,6 +89,7 @@ const MOBILE_QUERY = '(max-width: 800px)';
 const MobileFrame = () => {
 	const mobile = useMediaQuery(MOBILE_QUERY);
 	const scale = usePhoneScale();
+	const scheme = useDemoColorScheme();
 
 	if (!mobile) {
 		return (
@@ -74,7 +104,7 @@ const MobileFrame = () => {
 						<span className="dl-phone-button dl-phone-button-volume-down" aria-hidden="true" />
 						<span className="dl-phone-button dl-phone-button-power" aria-hidden="true" />
 						<div className="dl-phone-display">
-							<StatusBar />
+							<StatusBar scheme={scheme} />
 							<iframe
 								title={demo.title}
 								src={demo.url}

@@ -56,6 +56,30 @@ describe('landing page', () => {
 		expect(screen.queryByRole('list', { name: demo.screensLabel })).not.toBeInTheDocument();
 	});
 
+	it('darkens the drawn status bar when the demo switches to dark mode', () => {
+		const { container } = render(<App />);
+		const bar = container.querySelector('.dl-phone-status');
+		expect(bar).not.toHaveClass('dl-phone-status-dark');
+
+		const origin = new URL(demo.url).origin;
+		act(() => {
+			window.dispatchEvent(new MessageEvent('message', { origin: 'https://evil.example', data: { type: 'dl-color-scheme', dark: true } }));
+		});
+		expect(bar).not.toHaveClass('dl-phone-status-dark');
+
+		act(() => {
+			window.dispatchEvent(new MessageEvent('message', { origin, data: { type: 'dl-color-scheme', dark: true, toolbarColor: '#1f1f1f' } }));
+		});
+		expect(bar).toHaveClass('dl-phone-status-dark');
+		expect(bar).toHaveStyle({ backgroundColor: '#1f1f1f' });
+
+		act(() => {
+			window.dispatchEvent(new MessageEvent('message', { origin, data: { type: 'dl-color-scheme', dark: false, toolbarColor: 'url(x)' } }));
+		});
+		expect(bar).not.toHaveClass('dl-phone-status-dark');
+		expect(bar.style.backgroundColor).toBe('');
+	});
+
 	describe('demo on phone-sized screens', () => {
 		let listeners;
 		let mobile;
