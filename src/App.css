@@ -5,11 +5,12 @@
 }
 
 .dl-top {
-	position: relative;
-	isolation: isolate; /* keeps the background video (z-index: -1) inside this block */
 	flex: 1;
-	padding-bottom: 72px;
-	background-color: var(--dl-color-bg-dark);
+	padding-bottom: 80px;
+	/* One quiet glow behind the demo; the rest is a flat, dark surface */
+	background:
+		radial-gradient(60% 50% at 78% 45%, rgb(11 157 113 / 0.1), transparent 70%),
+		var(--dl-color-bg-dark);
 }
 
 /* Header */
@@ -18,24 +19,33 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: 16px;
-	padding: 36px 48px 0;
+	max-width: 1240px;
+	margin: 0 auto;
+	padding: 28px 48px;
+	border-bottom: 1px solid var(--dl-color-line-dark);
+}
+
+.dl-brand {
+	display: flex;
+	align-items: baseline;
+	gap: 14px;
 }
 
 .dl-brand-name {
 	font-family: var(--dl-font-title);
-	font-size: 45px;
-	line-height: 1.1;
-	color: var(--dl-color-muted-on-dark);
+	font-size: 30px;
+	line-height: 1;
+	color: var(--dl-color-text-on-dark);
 }
 
 .dl-brand-slogan {
 	font-family: var(--dl-font-slogan);
-	font-size: 21px;
-	color: var(--dl-color-muted-on-dark);
+	font-size: 17px;
+	color: var(--dl-color-subtle-on-dark);
 }
 
 .dl-accent {
-	color: var(--dl-color-brand);
+	color: var(--dl-color-accent-on-dark);
 }
 
 .dl-btn {
@@ -44,9 +54,10 @@
 	gap: 10px;
 	padding: 10px 20px;
 	border: 0;
-	border-radius: 8px;
+	border-radius: 999px;
 	font: inherit;
-	font-weight: 700;
+	font-size: 15px;
+	font-weight: 600;
 	color: #fff;
 	text-decoration: none;
 	background-color: var(--dl-color-primary);
@@ -59,8 +70,8 @@
 
 .dl-btn:disabled {
 	color: var(--dl-color-muted-on-dark);
-	background-color: rgb(255 255 255 / 0.1);
-	border: 1px solid rgb(255 255 255 / 0.25);
+	background-color: transparent;
+	border: 1px solid var(--dl-color-line-dark);
 	cursor: not-allowed;
 }
 
@@ -74,17 +85,20 @@
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 40px;
-	padding: 20px 60px;
+	gap: 64px;
+	max-width: 1240px;
+	margin: 0 auto;
+	padding: 56px 48px 0;
 }
 
-.dl-hero-copy,
-.dl-hero-demo {
-	width: 50%;
+.dl-hero-copy {
+	flex: 1 1 0;
+	min-width: 0;
 }
 
 .dl-hero-demo {
 	display: flex;
+	flex: none;
 	justify-content: center;
 }
 
@@ -95,7 +109,8 @@
 	align-items: center;
 	gap: 12px 32px;
 	padding: 24px 48px;
-	font-size: 15px;
+	font-size: 14px;
+	/* Light band: the DisrupTheme logo is dark navy and needs a light background */
 	color: var(--dl-color-text-on-light);
 	background-color: var(--dl-color-bg-light);
 }
@@ -124,19 +139,19 @@
 
 @media (max-width: 800px) {
 	.dl-header {
-		padding: 24px 24px 0;
+		padding: 20px 24px;
 	}
 
 	.dl-brand-name {
-		font-size: 34px;
+		font-size: 26px;
 	}
 
 	.dl-hero {
 		flex-direction: column;
-		padding: 32px 24px;
+		gap: 40px;
+		padding: 32px 24px 0;
 	}
 
-	.dl-hero-copy,
 	.dl-hero-demo {
 		width: 100%;
 	}
@@ -150,5 +165,10 @@
 	.dl-header {
 		flex-direction: column;
 		align-items: flex-start;
+	}
+
+	.dl-brand {
+		flex-direction: column;
+		gap: 6px;
 	}
 }

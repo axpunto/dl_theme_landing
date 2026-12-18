@@ -1,6 +1,6 @@
 import { act, createEvent, fireEvent, render, screen, within } from '@testing-library/react';
 import App from './App';
-import { backgroundVideo, demo, hero, legal, purchase } from './content';
+import { demo, hero, legal, purchase } from './content';
 
 describe('landing page', () => {
 	it('has a single h1 with the product title', () => {
@@ -18,12 +18,18 @@ describe('landing page', () => {
 	it('does not promise features the theme does not have', () => {
 		const { container } = render(<App />);
 		const text = container.textContent;
-		// Not in the theme today (see docs/internal/plan-de-trabajo.md, Anexo A, punto 1)
+		// Promises the theme does not keep today: the copy must not make them.
+		// "Standalone" is allowed since the theme's 4.0.0, which dropped NgModules.
 		expect(text).not.toMatch(/authentication/i);
-		expect(text).not.toMatch(/standalone/i);
 		expect(text).not.toMatch(/production[- ]ready/i);
 		expect(text).not.toMatch(/Angular 8\b/);
 		expect(text).not.toMatch(/starter/i);
+	});
+
+	it('lists what the current theme release includes', () => {
+		render(<App />);
+		expect(screen.getByText(/Light and dark mode/)).toBeInTheDocument();
+		expect(screen.getByText(/Installable web app \(PWA\)/)).toBeInTheDocument();
 	});
 
 	it('never offers a free "Download"', () => {
@@ -48,6 +54,30 @@ describe('landing page', () => {
 		expect(frame).toHaveAttribute('src', demo.url);
 		expect(screen.queryByRole('link', { name: demo.openLabel })).not.toBeInTheDocument();
 		expect(screen.queryByRole('list', { name: demo.screensLabel })).not.toBeInTheDocument();
+	});
+
+	it('darkens the drawn status bar when the demo switches to dark mode', () => {
+		const { container } = render(<App />);
+		const bar = container.querySelector('.dl-phone-status');
+		expect(bar).not.toHaveClass('dl-phone-status-dark');
+
+		const origin = new URL(demo.url).origin;
+		act(() => {
+			window.dispatchEvent(new MessageEvent('message', { origin: 'https://evil.example', data: { type: 'dl-color-scheme', dark: true } }));
+		});
+		expect(bar).not.toHaveClass('dl-phone-status-dark');
+
+		act(() => {
+			window.dispatchEvent(new MessageEvent('message', { origin, data: { type: 'dl-color-scheme', dark: true, toolbarColor: '#1f1f1f' } }));
+		});
+		expect(bar).toHaveClass('dl-phone-status-dark');
+		expect(bar).toHaveStyle({ backgroundColor: '#1f1f1f' });
+
+		act(() => {
+			window.dispatchEvent(new MessageEvent('message', { origin, data: { type: 'dl-color-scheme', dark: false, toolbarColor: 'url(x)' } }));
+		});
+		expect(bar).not.toHaveClass('dl-phone-status-dark');
+		expect(bar.style.backgroundColor).toBe('');
 	});
 
 	describe('demo on phone-sized screens', () => {
@@ -110,55 +140,10 @@ describe('landing page', () => {
 		expect(hrefs.some((href) => /github\.com/.test(href))).toBe(false);
 	});
 
-	it('plays the build time-lapse behind the hero, and lets the visitor pause it', () => {
-		render(<App />);
-		const video = screen.getByTitle(backgroundVideo.title);
-		expect(video).toHaveAttribute('src', expect.stringMatching(/^https:\/\/www\.youtube-nocookie\.com\/embed\//));
-		expect(video).toHaveAttribute('src', expect.stringContaining('mute=1'));
-		expect(video).toHaveAttribute('tabindex', '-1');
-
-		fireEvent.click(screen.getByRole('button', { name: backgroundVideo.pauseLabel }));
-		expect(screen.queryByTitle(backgroundVideo.title)).not.toBeInTheDocument();
-
-		fireEvent.click(screen.getByRole('button', { name: backgroundVideo.playLabel }));
-		expect(screen.getByTitle(backgroundVideo.title)).toBeInTheDocument();
-	});
-
-	describe('background video on phone-sized screens', () => {
-		let listeners;
-		let mobile;
-
-		beforeEach(() => {
-			listeners = [];
-			window.matchMedia = vi.fn((query) => ({
-				get matches() {
-					return query === '(max-width: 800px)' && mobile;
-				},
-				addEventListener: (_, listener) => listeners.push(listener),
-				removeEventListener: () => {},
-			}));
-		});
-
-		afterEach(() => {
-			delete window.matchMedia;
-		});
-
-		it('starts paused, and the visitor can still play it', () => {
-			mobile = true;
-			render(<App />);
-			expect(screen.queryByTitle(backgroundVideo.title)).not.toBeInTheDocument();
-			fireEvent.click(screen.getByRole('button', { name: backgroundVideo.playLabel }));
-			expect(screen.getByTitle(backgroundVideo.title)).toBeInTheDocument();
-		});
-
-		it('pauses when a desktop window shrinks to phone size', () => {
-			mobile = false;
-			render(<App />);
-			expect(screen.getByTitle(backgroundVideo.title)).toBeInTheDocument();
-			mobile = true;
-			act(() => listeners.forEach((listener) => listener({ matches: true })));
-			expect(screen.queryByTitle(backgroundVideo.title)).not.toBeInTheDocument();
-		});
+	it('has no background video or other third-party embed besides the demo', () => {
+		const { container } = render(<App />);
+		const frames = [...container.querySelectorAll('iframe')].map((frame) => frame.getAttribute('src'));
+		expect(frames).toEqual([demo.url]);
 	});
 });
 
@@ -174,7 +159,6 @@ describe('license page', () => {
 		expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('DL Theme: Single Project License');
 		expect(screen.getByRole('heading', { level: 2, name: '1. DEFINITIONS' })).toBeInTheDocument();
 		expect(screen.queryByTitle(demo.title)).not.toBeInTheDocument();
-		expect(screen.queryByTitle(backgroundVideo.title)).not.toBeInTheDocument();
 	});
 
 	it('keeps the copyright up to date and shows the support email', () => {
