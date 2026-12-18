@@ -100,12 +100,3 @@ export const demo = {
 		{ src: '/screens/dark.webp', caption: 'Dark mode', alt: 'Home screen in dark mode' },
 	],
 };
-
-export const backgroundVideo = {
-	// Time-lapse of how DL Theme was designed and built, played muted behind the hero.
-	// Embedded in YouTube's privacy-enhanced mode: the host is allowed in frame-src (vercel.json).
-	youtubeId: '_mjDw234Zwo',
-	title: 'DL Theme design and development time-lapse',
-	pauseLabel: 'Pause background video',
-	playLabel: 'Play background video',
-};

@@ -1,6 +1,6 @@
 import { act, createEvent, fireEvent, render, screen, within } from '@testing-library/react';
 import App from './App';
-import { backgroundVideo, demo, hero, legal, purchase } from './content';
+import { demo, hero, legal, purchase } from './content';
 
 describe('landing page', () => {
 	it('has a single h1 with the product title', () => {
@@ -118,55 +118,10 @@ describe('landing page', () => {
 		expect(hrefs.some((href) => /github\.com/.test(href))).toBe(false);
 	});
 
-	it('plays the build time-lapse behind the hero, and lets the visitor pause it', () => {
-		render(<App />);
-		const video = screen.getByTitle(backgroundVideo.title);
-		expect(video).toHaveAttribute('src', expect.stringMatching(/^https:\/\/www\.youtube-nocookie\.com\/embed\//));
-		expect(video).toHaveAttribute('src', expect.stringContaining('mute=1'));
-		expect(video).toHaveAttribute('tabindex', '-1');
-
-		fireEvent.click(screen.getByRole('button', { name: backgroundVideo.pauseLabel }));
-		expect(screen.queryByTitle(backgroundVideo.title)).not.toBeInTheDocument();
-
-		fireEvent.click(screen.getByRole('button', { name: backgroundVideo.playLabel }));
-		expect(screen.getByTitle(backgroundVideo.title)).toBeInTheDocument();
-	});
-
-	describe('background video on phone-sized screens', () => {
-		let listeners;
-		let mobile;
-
-		beforeEach(() => {
-			listeners = [];
-			window.matchMedia = vi.fn((query) => ({
-				get matches() {
-					return query === '(max-width: 800px)' && mobile;
-				},
-				addEventListener: (_, listener) => listeners.push(listener),
-				removeEventListener: () => {},
-			}));
-		});
-
-		afterEach(() => {
-			delete window.matchMedia;
-		});
-
-		it('starts paused, and the visitor can still play it', () => {
-			mobile = true;
-			render(<App />);
-			expect(screen.queryByTitle(backgroundVideo.title)).not.toBeInTheDocument();
-			fireEvent.click(screen.getByRole('button', { name: backgroundVideo.playLabel }));
-			expect(screen.getByTitle(backgroundVideo.title)).toBeInTheDocument();
-		});
-
-		it('pauses when a desktop window shrinks to phone size', () => {
-			mobile = false;
-			render(<App />);
-			expect(screen.getByTitle(backgroundVideo.title)).toBeInTheDocument();
-			mobile = true;
-			act(() => listeners.forEach((listener) => listener({ matches: true })));
-			expect(screen.queryByTitle(backgroundVideo.title)).not.toBeInTheDocument();
-		});
+	it('has no background video or other third-party embed besides the demo', () => {
+		const { container } = render(<App />);
+		const frames = [...container.querySelectorAll('iframe')].map((frame) => frame.getAttribute('src'));
+		expect(frames).toEqual([demo.url]);
 	});
 });
 
@@ -182,7 +137,6 @@ describe('license page', () => {
 		expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('DL Theme: Single Project License');
 		expect(screen.getByRole('heading', { level: 2, name: '1. DEFINITIONS' })).toBeInTheDocument();
 		expect(screen.queryByTitle(demo.title)).not.toBeInTheDocument();
-		expect(screen.queryByTitle(backgroundVideo.title)).not.toBeInTheDocument();
 	});
 
 	it('keeps the copyright up to date and shows the support email', () => {

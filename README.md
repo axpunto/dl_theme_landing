@@ -3,7 +3,6 @@
 Marketing and sales page for **DL Theme**, the ecommerce mobile app UI kit (Ionic 9 + Angular 22 + Capacitor) by **DisrupTheme**.
 
 - Production: <https://dl-theme-landing.vercel.app>
-- Product repository: `axpunto/IonicDLTheme` (private)
 - Live demo embedded in the page: <https://ionic-dl-theme.vercel.app/tabs/tab1>
 
 ## Stack
@@ -38,19 +37,15 @@ The site is a small SPA with two pages and no routing library (`src/router.js`, 
 
 Every page path needs a rewrite to `/index.html` in `vercel.json`.
 
-## Background video
-
-The hero plays a muted, looped time-lapse of how DL Theme was designed and built (`backgroundVideo` in `content.js`), embedded from YouTube in privacy-enhanced mode (`youtube-nocookie.com`). It starts paused on screens 800 px wide or less (and pauses if the window shrinks to that size) and for visitors with `prefers-reduced-motion`, and a "Pause background video" button removes the player (WCAG 2.2.2).
-
 ## No third-party resources
 
-The page loads almost nothing from third-party domains (no Google Fonts, no CDNs): fonts are bundled from npm, and the only external origins are the embedded demo and the background video (`www.youtube-nocookie.com`). A test (`src/remote-resources.test.js`) fails if a new external host appears in `src/`, `public/` or `index.html`.
+The page loads almost nothing from third-party domains (no Google Fonts, no CDNs): fonts are bundled from npm, and the only external origin is the embedded demo. A test (`src/remote-resources.test.js`) fails if a new external host appears in `src/`, `public/` or `index.html`.
 
 The demo URL can be overridden at build time with `VITE_DEMO_URL`. If the host changes, update `frame-src` in `vercel.json` and `ALLOWED_HOSTS` in the test.
 
 ## Deploy (Vercel)
 
-`vercel.json` sets the Vite preset, `npm ci`, `npm run build`, the `dist` output and the security headers: `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy` and a Content Security Policy that only allows the demo host and `www.youtube-nocookie.com` in `frame-src`. It also rewrites `/license` to the SPA. Hashed files under `/assets/` are cached for a year.
+`vercel.json` sets the Vite preset, `npm ci`, `npm run build`, the `dist` output and the security headers: `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy` and a Content Security Policy that only allows the demo host in `frame-src`. It also rewrites `/license` to the SPA. Hashed files under `/assets/` are cached for a year.
 
 The embedded demo must allow this site to frame it: when the theme adds its own CSP, it needs `frame-ancestors 'self' https://dl-theme-landing.vercel.app` (plus the final domain).
 
