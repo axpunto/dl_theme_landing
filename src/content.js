@@ -38,17 +38,20 @@ export const highlights = [
 	{
 		icon: '🎨',
 		title: 'Brand it from one place',
-		description: 'Colors live in one SCSS palette and the demo content in one data file.',
+		description: 'Brand name, texts, currency and features in one provideDlTheme() call, colors in --dl-* design tokens and the demo content in one data file.',
 	},
 ];
 
 export const whatsInside = [
 	'7 screens: home, cart, checkout, stores, orders, services and profile',
 	'Home with marketing slider, banners, categories, product carousel, product detail and search',
-	'Reusable UI components with the dl- prefix',
-	'Global theming with SCSS variables',
+	'Cart and checkout with quantity counters, the order as a clear list and calculated totals (demo data)',
+	'Light and dark mode, with a toggle in the header',
+	'WCAG AA color contrast in both modes',
+	'Installable web app (PWA) with a service worker',
+	'Standalone Angular components with signals, all with the dl- prefix',
 	'Lazy-loaded routes and a tab bar',
-	'Capacitor setup for iOS and Android builds',
+	'Capacitor 8 configured: add the iOS and Android projects with its CLI',
 	'Full source code, one license per project',
 ];
 
