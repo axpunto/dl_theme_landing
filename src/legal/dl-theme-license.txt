@@ -109,7 +109,7 @@ these terms. If you do not agree, do not use the Item.
 10. GOVERNING LAW
 
    This license is governed by the laws of the United States of America and
-   of the State of [STATE], without regard to their conflict-of-law rules.
+   of the State of Illinois, without regard to their conflict-of-law rules.
 
 11. CONTACT
 
