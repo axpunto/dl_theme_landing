@@ -133,6 +133,7 @@ const MobileFrame = () => {
 				))}
 			</ul>
 			<p className="dl-screens-hint">{demo.screensHint}</p>
+			<p className="dl-screens-hint">{demo.screensNote}</p>
 			<a className="dl-demo-link" href={demo.url} target="_blank" rel="noopener noreferrer">
 				{demo.openLabel}
 			</a>
