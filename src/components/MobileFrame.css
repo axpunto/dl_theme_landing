@@ -188,6 +188,7 @@
 .dl-screens-hint {
 	margin: 0;
 	font-size: 14px;
+	text-align: center;
 	color: var(--dl-color-muted-on-dark);
 }
 

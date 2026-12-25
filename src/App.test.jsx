@@ -1,3 +1,5 @@
+import { readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { act, createEvent, fireEvent, render, screen, within } from '@testing-library/react';
 import App from './App';
 import { demo, hero, legal, purchase } from './content';
@@ -24,6 +26,20 @@ describe('landing page', () => {
 		expect(text).not.toMatch(/production[- ]ready/i);
 		expect(text).not.toMatch(/Angular 8\b/);
 		expect(text).not.toMatch(/starter/i);
+	});
+
+	it('says that the sign-in and payment screens are UI only', () => {
+		const { container } = render(<App />);
+		expect(container).toHaveTextContent(/no backend, real sign-in or payments/);
+		expect(screen.getByText(/Sign in, sign up and password recovery/)).toHaveTextContent(/UI only/);
+		const captions = demo.screens.filter(({ src }) => /sign-in|sign-up|password-recovery|checkout/.test(src)).map(({ caption }) => caption);
+		expect(captions).toHaveLength(4);
+		captions.forEach((caption) => expect(caption).toMatch(/UI only/));
+	});
+
+	it('has a file in public/ for every screen capture, and no leftovers', () => {
+		const files = readdirSync(resolve(__dirname, '../public/screens')).map((name) => `/screens/${name}`);
+		expect(files.sort()).toEqual(demo.screens.map(({ src }) => src).sort());
 	});
 
 	it('lists what the current theme release includes', () => {
@@ -110,6 +126,7 @@ describe('landing page', () => {
 				expect(image).toHaveAttribute('src', demo.screens[i].src);
 				expect(image).toHaveAccessibleName(demo.screens[i].alt);
 			});
+			expect(screen.getByText(demo.screensNote)).toBeInTheDocument();
 			const link = screen.getByRole('link', { name: demo.openLabel });
 			expect(link).toHaveAttribute('href', demo.url);
 			expect(link).toHaveAttribute('target', '_blank');
