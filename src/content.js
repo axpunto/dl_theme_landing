@@ -85,7 +85,7 @@ export const demo = {
 	title: 'DL Theme live demo',
 	openLabel: 'Open the live demo in a new tab',
 	// Phones get these captures instead of the embedded demo (it is cramped inside a small frame),
-	// plus the link above. Captured from DL Theme 4.7.0 at iPhone 15 size (393 x 852) in Chrome,
+	// plus the link above. Captured from DL Theme 4.7 at iPhone 15 size (393 x 852) in Chrome,
 	// with a drawn status bar; files in public/screens, 600 x 1301 px.
 	screensLabel: 'Screens of the DL Theme app',
 	screensHint: 'Swipe to see more screens',
