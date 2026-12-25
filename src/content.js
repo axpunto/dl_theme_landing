@@ -20,7 +20,7 @@ export const site = {
 export const hero = {
 	stack: 'Ionic 9 + Angular 22 + Capacitor',
 	title: 'Ecommerce mobile app UI kit',
-	lead: 'Seven polished screens for a store app, ready to brand. UI only, with no backend: plug in your own logic or API.',
+	lead: '15 polished screens for a store app, ready to brand. UI only, with no backend, real sign-in or payments: plug in your own logic or API.',
 };
 
 export const highlights = [
@@ -42,9 +42,11 @@ export const highlights = [
 ];
 
 export const whatsInside = [
-	'7 screens: home, cart, checkout, stores, orders, services and profile',
-	'Home with marketing slider, banners, categories, product carousel, product detail and search',
-	'Cart and checkout with quantity counters, calculated totals (demo data)',
+	'15 screens: home, category, search, favorites, cart, checkout, orders, order details, stores, services, profile, welcome tour, sign in, sign up and password recovery',
+	'Home with marketing slider, banners, categories, product carousel and product detail',
+	'Category and search results with subcategories, sorting and filters',
+	'Cart and checkout with quantity counters and calculated totals (demo data, no payment gateway)',
+	'Sign in, sign up and password recovery forms with validation (UI only: connect your own provider)',
 	'Light and dark mode',
 	'Installable web app (PWA) with a service worker',
 	'Capacitor 8 configured: add the iOS and Android projects with its CLI',
@@ -83,15 +85,26 @@ export const demo = {
 	title: 'DL Theme live demo',
 	openLabel: 'Open the live demo in a new tab',
 	// Phones get these captures instead of the embedded demo (it is cramped inside a small frame),
-	// plus the link above. Captured on an iPhone 15 simulator; files in public/screens.
+	// plus the link above. Captured from DL Theme 4.7 at iPhone 15 size (393 x 852) in Chrome,
+	// with a drawn status bar; files in public/screens, 600 x 1301 px.
 	screensLabel: 'Screens of the DL Theme app',
 	screensHint: 'Swipe to see more screens',
+	screensNote: 'UI only: sign-in, orders and payments are demo screens with sample data.',
 	screens: [
-		{ src: '/screens/home.webp', caption: 'Home', alt: 'Home screen with the welcome title, search, a promo slider and the bottom tab bar' },
-		{ src: '/screens/product.webp', caption: 'Product detail', alt: 'Product detail sheet with price, rating, photo gallery, shipping info and a quantity counter next to Buy it now' },
+		{ src: '/screens/home.webp', caption: 'Home', alt: 'Home screen with the welcome title, search, a promo slider and a tab bar with five tabs' },
+		{ src: '/screens/category.webp', caption: 'Category', alt: 'Category page with a banner, subcategory chips, sort and filter controls and a product grid' },
+		{ src: '/screens/filters.webp', caption: 'Filters', alt: 'Filter sheet over the category page with a price range, minimum rating, on sale and hide sold out options' },
+		{ src: '/screens/search.webp', caption: 'Search results', alt: 'Search results for "watch" with sort and filter controls and a product grid' },
+		{ src: '/screens/product.webp', caption: 'Product detail', alt: 'Product detail sheet with price, rating, photo gallery, shipping info and the Add to Cart and Buy it now buttons' },
+		{ src: '/screens/favorites.webp', caption: 'Favorites', alt: 'Favorites tab with three saved products and their red hearts' },
 		{ src: '/screens/cart.webp', caption: 'Cart', alt: 'Cart with two products, quantity counters, the total and a Checkout button' },
-		{ src: '/screens/checkout.webp', caption: 'Checkout', alt: 'Checkout with the delivery address, shipping, the order as a list and a Submit order button' },
+		{ src: '/screens/checkout.webp', caption: 'Checkout (UI only)', alt: 'Checkout with the delivery address, shipping, the order as a list and a Submit order button' },
 		{ src: '/screens/orders.webp', caption: 'Orders', alt: 'Purchases screen with a search field, promo cards and the order history' },
+		{ src: '/screens/order-details.webp', caption: 'Order details', alt: 'Order details with a delivery timeline, the products, the shipping address and the payment method' },
+		{ src: '/screens/welcome.webp', caption: 'Welcome tour', alt: 'First step of the welcome tour, with an illustration, a Skip link and a Next button' },
+		{ src: '/screens/sign-in.webp', caption: 'Sign in (UI only)', alt: 'Sign in form with email, password, Google and Apple buttons and a guest option' },
+		{ src: '/screens/sign-up.webp', caption: 'Sign up (UI only)', alt: 'Create account form with name, email, password and a terms checkbox' },
+		{ src: '/screens/password-recovery.webp', caption: 'Password recovery (UI only)', alt: 'Reset password form with an email field and a Send link button' },
 		{ src: '/screens/services.webp', caption: 'Services', alt: 'Services screen with a green promo card listing member benefits' },
 		{ src: '/screens/dark.webp', caption: 'Dark mode', alt: 'Home screen in dark mode' },
 	],
