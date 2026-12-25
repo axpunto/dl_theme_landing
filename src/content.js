@@ -93,6 +93,7 @@ export const demo = {
 	screens: [
 		{ src: '/screens/home.webp', caption: 'Home', alt: 'Home screen with the welcome title, search, a promo slider and a tab bar with five tabs' },
 		{ src: '/screens/category.webp', caption: 'Category', alt: 'Category page with a banner, subcategory chips, sort and filter controls and a product grid' },
+		{ src: '/screens/filters.webp', caption: 'Filters', alt: 'Filter sheet over the category page with a price range, minimum rating, on sale and hide sold out options' },
 		{ src: '/screens/search.webp', caption: 'Search results', alt: 'Search results for "watch" with sort and filter controls and a product grid' },
 		{ src: '/screens/product.webp', caption: 'Product detail', alt: 'Product detail sheet with price, rating, photo gallery, shipping info and the Add to Cart and Buy it now buttons' },
 		{ src: '/screens/favorites.webp', caption: 'Favorites', alt: 'Favorites tab with three saved products and their red hearts' },
